@@ -1,0 +1,8 @@
+{
+  "name": "Remix Tempo-Glow",
+  "description": "Heat-free, screen-free, battery-powered desk focus pebble with a flush rotating ring, blending center button, and soft pulsing green base glow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

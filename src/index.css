@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-alabaster: #F6F4EF;
+  --color-limestone: #ECE8E0;
+  --color-stone-ink: #181816;
+  --color-stone-muted: #5A5852;
+  --color-basalt: #141413;
+  --color-basalt-surface: #1C1C1A;
+  --color-basalt-elevated: #232320;
+  --color-basalt-ink: #F4F1EA;
+  --color-basalt-muted: #A4A096;
+  --color-glow-green: #4ADE80;
+  --color-glow-soft: #5AC98A;
+  --color-forest: #1A4031;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F6F4EF;
+    color: #181816;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Tactile stone speckle texture using subtle layered SVG noise/radial gradients */
+.stone-surface {
+  background-color: #2f302e;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(0, 0, 0, 0.25) 0.9px, transparent 0.9px),
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.12) 60%, rgba(0, 0, 0, 0.35) 100%);
+  background-size: 22px 22px, 14px 14px, 19px 19px, 100% 100%;
+  background-position: 0 0, 7px 11px, 4px 5px, 0 0;
+}
+
+.stone-cap {
+  background-color: #363734;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 0.65px, transparent 0.65px),
+    radial-gradient(rgba(0, 0, 0, 0.22) 0.8px, transparent 0.8px),
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.1) 68%, rgba(0, 0, 0, 0.28) 100%);
+  background-size: 18px 18px, 15px 15px, 100% 100%;
+  background-position: 2px 3px, 9px 6px, 0 0;
+}
+
+/* Smooth base light pulse animations */
+@keyframes base-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes base-double-pulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.97);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  34% {
+    opacity: 0.35;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes base-steady-fade {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes vibrate-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+@keyframes pebble-micro-vibrate {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5px, 0.5px); }
+  40% { transform: translate(1.5px, -0.5px); }
+  60% { transform: translate(-1px, -0.5px); }
+  80% { transform: translate(1px, 0.5px); }
+}
+
+.animate-breathe {
+  animation: base-breathe 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-double-pulse {
+  animation: base-double-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-steady-fade {
+  animation: base-steady-fade 3.8s ease-in-out infinite;
+}
+
+.animate-vibrate-ripple {
+  animation: vibrate-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pebble-vibrate {
+  animation: pebble-micro-vibrate 0.28s linear infinite;
+}
+
+/* Compositor-only scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessible custom range input */
+input[type="range"].tempo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tempo-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(244, 241, 234, 0.16);
+}
+
+input[type="range"].tempo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #F4F1EA;
+  border: 2px solid #141413;
+  margin-top: -7px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms ease;
+}
+
+input[type="range"].tempo-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].tempo-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(244, 241, 234, 0.16);
+}
+
+input[type="range"].tempo-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #F4F1EA;
+  border: 2px solid #141413;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-breathe,
+  .animate-double-pulse,
+  .animate-steady-fade,
+  .animate-vibrate-ripple,
+  .animate-pebble-vibrate {
+    animation: none;
+  }
+}
