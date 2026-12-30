@@ -27,10 +27,11 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
@@ -39,7 +40,7 @@
   }
 }
 
-/* Tactile stone speckle texture using subtle layered SVG noise/radial gradients */
+/* Tactile stone speckle texture using subtle layered radial gradients */
 .stone-surface {
   background-color: #2f302e;
   background-image:
@@ -105,21 +106,182 @@
 
 @keyframes vibrate-ripple {
   0% {
-    opacity: 0.7;
-    transform: scale(0.95);
+    opacity: 0.72;
+    transform: scale(0.96);
   }
   100% {
     opacity: 0;
-    transform: scale(1.24);
+    transform: scale(1.22);
   }
 }
 
 @keyframes pebble-micro-vibrate {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-1.5px, 0.5px); }
-  40% { transform: translate(1.5px, -0.5px); }
-  60% { transform: translate(-1px, -0.5px); }
-  80% { transform: translate(1px, 0.5px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-1.5px, 0.5px, 0); }
+  40% { transform: translate3d(1.5px, -0.5px, 0); }
+  60% { transform: translate3d(-1px, -0.5px, 0); }
+  80% { transform: translate3d(1px, 0.5px, 0); }
+}
+
+/* Hero initial masked entrance */
+@keyframes hero-mask-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-frame-settle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pin-ping {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes tap-burst {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes detent-flash {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sheen-drift {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(2%, 0, 0);
+    opacity: 0.24;
+  }
+}
+
+/* Quiet hardware sketch animations for Features & How It Works */
+@keyframes dial-step-sweep {
+  0%, 14% { transform: rotate(0deg); }
+  25%, 39% { transform: rotate(90deg); }
+  50%, 64% { transform: rotate(180deg); }
+  75%, 89% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes double-tap-ring-a {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  12% { opacity: 0.75; transform: scale(0.75); }
+  30% { opacity: 0; transform: scale(1.6); }
+}
+
+@keyframes double-tap-ring-b {
+  0%, 20%, 100% { opacity: 0; transform: scale(0.5); }
+  32% { opacity: 0.85; transform: scale(0.75); }
+  52% { opacity: 0; transform: scale(1.65); }
+}
+
+@keyframes gentle-float-shadow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.05);
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: hero-mask-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-rise-delay-1 {
+  animation-delay: 90ms;
+}
+
+.hero-rise-delay-2 {
+  animation-delay: 180ms;
+}
+
+.hero-rise-delay-3 {
+  animation-delay: 260ms;
+}
+
+.hero-frame-rise {
+  opacity: 0;
+  animation: hero-frame-settle 920ms cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+@keyframes app-tab-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sync-wave {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes haptic-bar {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.animate-app-tab {
+  animation: app-tab-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sync-wave {
+  animation: sync-wave 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-haptic-bar {
+  transform-origin: center;
+  animation: haptic-bar 420ms ease-in-out infinite;
 }
 
 .animate-breathe {
@@ -142,79 +304,214 @@
   animation: pebble-micro-vibrate 0.28s linear infinite;
 }
 
+.animate-pin-ping {
+  animation: pin-ping 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tap-burst {
+  animation: tap-burst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-detent-flash {
+  animation: detent-flash 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dial-sweep {
+  transform-box: view-box;
+  transform-origin: 90px 60px;
+  animation: dial-step-sweep 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-sketch-tap-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: double-tap-ring-a 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-sketch-tap-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: double-tap-ring-b 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-sketch-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentle-float-shadow 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-sheen {
+  animation: sheen-drift 8s ease-in-out infinite;
+}
+
 /* Compositor-only scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal--scale {
+  transform: translate3d(0, 14px, 0) scale(0.975);
+}
+
+.reveal--fade {
+  transform: none;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Accessible custom range input */
+/* Smooth CSS Grid Accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] .accordion-panel-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth Mobile Nav Drawer */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.mobile-drawer-inner {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.mobile-drawer[data-open="true"] .mobile-drawer-inner {
+  opacity: 1;
+}
+
+/* Subtle interactive hardware card lift */
+.feature-card {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature-card:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(24, 24, 22, 0.2);
+  }
+}
+
+/* Accessible touch-friendly custom range input */
 input[type="range"].tempo-slider {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
+  padding: 12px 0;
+  touch-action: pan-y;
 }
 
 input[type="range"].tempo-slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
-  background: rgba(244, 241, 234, 0.16);
+  background: rgba(244, 241, 234, 0.18);
 }
 
 input[type="range"].tempo-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
   background: #F4F1EA;
   border: 2px solid #141413;
-  margin-top: -7px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  transition: transform 150ms ease;
+  margin-top: -9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-input[type="range"].tempo-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
+input[type="range"].tempo-slider::-webkit-slider-thumb:hover,
+input[type="range"].tempo-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
 }
 
 input[type="range"].tempo-slider::-moz-range-track {
   height: 4px;
   border-radius: 9999px;
-  background: rgba(244, 241, 234, 0.16);
+  background: rgba(244, 241, 234, 0.18);
 }
 
 input[type="range"].tempo-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
   background: #F4F1EA;
   border: 2px solid #141413;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Safe-area padding helper for notched phones */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal,
+  .hero-rise,
+  .hero-frame-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .accordion-panel,
+  .accordion-panel-inner,
+  .mobile-drawer,
+  .mobile-drawer-inner,
+  .feature-card {
+    transition: none !important;
   }
   .animate-breathe,
   .animate-double-pulse,
   .animate-steady-fade,
   .animate-vibrate-ripple,
-  .animate-pebble-vibrate {
-    animation: none;
+  .animate-pebble-vibrate,
+  .animate-pin-ping,
+  .animate-tap-burst,
+  .animate-detent-flash,
+  .animate-dial-sweep,
+  .animate-sketch-tap-1,
+  .animate-sketch-tap-2,
+  .animate-sketch-glow,
+  .animate-sheen,
+  .animate-app-tab,
+  .animate-sync-wave,
+  .animate-haptic-bar {
+    animation: none !important;
   }
 }

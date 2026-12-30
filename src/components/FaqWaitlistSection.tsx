@@ -47,9 +47,9 @@ export function FaqWaitlistSection() {
   return (
     <section
       id="faq"
-      className="bg-alabaster py-24 text-stone-ink md:py-32"
+      className="bg-alabaster py-20 text-stone-ink sm:py-24 md:py-32"
     >
-      <div className="mx-auto max-w-3xl px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center">
             <h2
@@ -58,12 +58,12 @@ export function FaqWaitlistSection() {
             >
               Common questions
             </h2>
-            <p className="mt-3 text-base text-stone-muted">
+            <p className="mt-3 text-[15px] text-stone-muted sm:text-base">
               Straight answers on battery life, heat, and screen-free daily use.
             </p>
           </div>
 
-          <div className="mt-12 divide-y divide-stone-ink/10 border-y border-stone-ink/10">
+          <div className="mt-10 divide-y divide-stone-ink/10 border-y border-stone-ink/10 sm:mt-12">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               return (
@@ -73,26 +73,30 @@ export function FaqWaitlistSection() {
                     onClick={() => setOpenId(isOpen ? '' : item.id)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${item.id}`}
-                    className="flex min-h-[60px] w-full items-center justify-between gap-6 py-5 text-left transition-colors duration-150 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest"
+                    className="flex min-h-[60px] w-full items-center justify-between gap-4 py-5 text-left transition-colors duration-150 hover:text-forest sm:gap-6 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest"
                   >
-                    <span className="font-display text-base font-medium text-stone-ink sm:text-[17px]">
+                    <span className="font-display text-[15px] font-medium text-stone-ink sm:text-[17px]">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-stone-muted transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-stone-muted transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? 'rotate-180 text-stone-ink' : ''
                       }`}
                       aria-hidden="true"
                     />
                   </button>
-                  {isOpen && (
-                    <div
-                      id={`faq-panel-${item.id}`}
-                      className="pb-6 pr-8 text-sm leading-relaxed text-stone-muted"
-                    >
-                      {item.answer}
+                  <div
+                    id={`faq-panel-${item.id}`}
+                    data-open={isOpen}
+                    className="accordion-panel"
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="accordion-panel-inner">
+                      <p className="pb-6 pr-6 text-sm leading-relaxed text-stone-muted sm:pr-8">
+                        {item.answer}
+                      </p>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
